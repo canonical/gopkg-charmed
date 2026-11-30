@@ -33,51 +33,27 @@ jobs:
       - name: Unit tests (race detector)
         run: go test -race ./...
 
-  publish-required-context:
-    name: Publish required status context
+  # Branch protection on main requires a check named exactly
+  # "Go tests / Go build and tests". This job is that check: its name is the
+  # required context, so GitHub reports it as an ordinary check run.
+  # Do not publish the context through the commit status API instead: a pull
+  # request from a fork gets a read-only GITHUB_TOKEN, the API call returns 403,
+  # and the pull request can never satisfy branch protection.
+  required-status-checks:
+    name: Go tests / Go build and tests
     runs-on: ubuntu-latest
     needs: go-test
+    # Must run even when go-test fails or is cancelled: branch protection
+    # treats a skipped required check as passing.
     if: ${{ always() }}
-    permissions:
-      statuses: write
+    permissions: {}
     steps:
-      - name: Publish status for branch protection compatibility
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const sha = context.payload.pull_request?.head?.sha;
-            if (!sha) {
-              core.setFailed('Missing pull_request.head.sha; cannot publish required status context.');
-              return;
-            }
-
-            const result = '${{ needs.go-test.result }}';
-            const state = result === 'success' ? 'success' : 'failure';
-            const description =
-              state === 'success'
-                ? 'Go formatting, vet, build, and tests completed successfully.'
-                : `Go formatting, vet, build, or tests were not successful: ${result}.`;
-
-            const payload = {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              sha,
-              state,
-              context: 'Go tests / Go build and tests',
-              description,
-            };
-
-            const maxAttempts = 3;
-            for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-              try {
-                await github.rest.repos.createCommitStatus(payload);
-                core.info(`Published required status context on attempt ${attempt}.`);
-                break;
-              } catch (error) {
-                if (attempt === maxAttempts) {
-                  throw error;
-                }
-                core.warning(`Attempt ${attempt} failed: ${error.message}`);
-                await new Promise((resolve) => setTimeout(resolve, attempt * 2000));
-              }
-            }
+      - name: Aggregate Go test status
+        env:
+          GO_TEST_RESULT: ${{ needs.go-test.result }}
+        run: |
+          echo "go-test: ${GO_TEST_RESULT}"
+          if [[ "${GO_TEST_RESULT}" != "success" ]]; then
+            echo "::error::Go formatting, vet, build, or tests were not successful."
+            exit 1
+          fi

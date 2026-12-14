@@ -240,8 +240,6 @@ html_js_files = [
     "js/overwrite_links.js",
 ]
 
-<<<<<<< before updating
-=======
 # Applies the Canonical PDF styling and configuration
 set_modern_pdf_config = True
 
@@ -250,7 +248,6 @@ set_modern_pdf_config = True
 # .. |charm| replace:: MyCharm
 # """
 
->>>>>>> after updating
 # Intersphinx mappings for cross-referencing external documentation.
 intersphinx_mapping = {
     "juju": ("https://canonical.com/juju/docs/juju-cli/3.6/", None),

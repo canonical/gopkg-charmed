@@ -124,7 +124,6 @@ Thinking about using ``gopkg-k8s`` for your next project? `Get in touch
 
 .. toctree::
     :hidden:
-    :maxdepth: 1
 
     tutorials/index
     how-to/index
@@ -133,7 +132,6 @@ Thinking about using ``gopkg-k8s`` for your next project? `Get in touch
 
 .. toctree::
     :hidden:
-    :maxdepth: 1
 
     release-notes/index
     contribute/index

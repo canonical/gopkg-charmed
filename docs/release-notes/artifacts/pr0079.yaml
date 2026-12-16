@@ -1,0 +1,25 @@
+version_schema: 2
+
+changes:
+  - title: Checked the rock version in the documentation against rockcraft.yaml
+    author: minulo
+    type: minor
+    description: A new workflow, Check docs rock version, fails a pull request when a rock file name, image tag, or registry tag check in the Markdown or RST files names a version other than the one in app/rockcraft.yaml. It runs when a pull request changes app/rockcraft.yaml, a Markdown or RST file, or the check itself. Release notes are not checked. The contributing guide's CI workflows page describes the check and how to run it locally.
+    urls:
+      pr:
+        - "https://github.com/canonical/gopkg-charmed/pull/79"
+      related_doc:
+      related_issue:
+    visibility: internal
+    highlight: false
+  - title: Deployed the Terraform module defaults in the Terraform tests
+    author: minulo
+    type: minor
+    description: The basic_deploy test in terraform/tests and terraform/product/tests now applies the module instead of only planning it, so Juju resolves the charms on Charmhub and deploys them. A default channel, revision, or base with no matching charm revision now fails the Terraform modules tests. The base module's test no longer overrides channel and revision, so both tests deploy what a caller gets with the defaults. The no_ingress test is still a plan.
+    urls:
+      pr:
+        - "https://github.com/canonical/gopkg-charmed/pull/79"
+      related_doc:
+      related_issue:
+    visibility: internal
+    highlight: false

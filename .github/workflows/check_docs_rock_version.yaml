@@ -4,12 +4,18 @@
 # `rockcraft pack` names the rock after the version in app/rockcraft.yaml, and
 # the build-from-source pages spell that file name and the image tags out. No
 # other job runs those commands, so this fast check catches a version change
-# that misses a page. It runs on every pull request, with no paths filter,
-# because a change to either side can break the match.
+# that misses a page. It runs when either side of the match can change: the
+# rockcraft.yaml, any Markdown or RST file the script reads, or the check itself.
 name: Check docs rock version
 
 on:
   pull_request:
+    paths:
+      - 'app/rockcraft.yaml'
+      - '**.md'
+      - '**.rst'
+      - 'tests/docs/check_rock_version.py'
+      - '.github/workflows/check_docs_rock_version.yaml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

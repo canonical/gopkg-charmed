@@ -88,8 +88,9 @@ name out, along with the image tags they push the rock under. No other
 workflow runs those commands, so a version change that misses a page would go
 unnoticed until a reader copies the command.
 
-This workflow runs ``tests/docs/check_rock_version.py`` on every pull
-request. The script reads every rock file name, image tag, and registry tag
+This workflow runs ``tests/docs/check_rock_version.py`` on pull requests
+that change ``app/rockcraft.yaml``, a Markdown or RST file, the script, or
+the workflow itself. The script reads every rock file name, image tag, and registry tag
 check in the repository's Markdown and RST files, and fails if one names a
 version other than the one in ``app/rockcraft.yaml``, listing each line to
 update. A tag may add a suffix after a hyphen, such as ``<version>-1``.

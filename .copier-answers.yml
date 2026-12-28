@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: 627bc66
+_commit: 9f4ca0f
 _src_path: gh:canonical/platform-engineering-documentation-files.git
 author: Canonical Ltd.
 docs_host: canonical.com
@@ -7,6 +7,10 @@ github_url: https://github.com/canonical/gopkg-charmed
 html_favicon: ''
 license_name: BSD-2-Clause
 license_url: https://github.com/canonical/gopkg-charmed/blob/main/LICENSE
+link1_URL: ''
+link1_name: ''
+link2_URL: ''
+link2_name: ''
 linkcheck_timeout: 30
 llms_txt_description: This is the documentation for gopkg-k8s, a Kubernetes charm
     that deploys and operates the gopkg.in versioned import-path service with a 12-factor
